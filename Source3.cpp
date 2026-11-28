@@ -1,34 +1,34 @@
 #include <iostream>
 #include <vector>
 
-class DivByThreeCounter {
+class Counter {
 public:
 
     void operator()(int value) {
         if (value % 3 == 0) {
-            sum_ += value;
-            count_++;
+            sum += value;
+            count++;
         }
     }
 
     long long get_sum() const {
-        return sum_;
+        return sum;
     }
 
     size_t get_count() const {
-        return count_;
+        return count;
     }
 
 private:
-    long long sum_ = 0;
-    size_t count_ = 0;
+    long long sum = 0;
+    size_t count = 0;
 };
 
 int main() {
 
     std::vector<int> values = { 4, 1, 3, 6, 25, 54 };
 
-    DivByThreeCounter counter;
+    Counter counter;
     for (int v : values) {
         counter(v);
     }
